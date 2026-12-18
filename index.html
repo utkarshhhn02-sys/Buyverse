@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#131921"><title>Buyverse — Everything, All in One Place</title>
+<style>
+:root{--nav:#131921;--nav2:#232f3e;--yellow:#febd69;--orange:#f3a847;--ink:#17212b;--muted:#667085;--bg:#eaeded;--white:#fff;--line:#d5d9d9;--green:#067d62}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.top{background:var(--nav);color:#fff;padding:10px 3.2%;display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:20}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap}.logo span{color:var(--yellow)}
+.location{font-size:11px;color:#cbd5e1;white-space:nowrap}.location b{display:block;color:white;font-size:13px;margin-top:3px}
+.search{display:flex;flex:1;height:42px;border-radius:6px;overflow:hidden}.search select{width:66px;background:#e6e6e6;border:0;padding:0 7px;color:#333}.search input{flex:1;border:0;padding:0 12px;min-width:30px;outline:none}.search button{width:50px;background:var(--yellow);font-size:20px}
+.toplink{font-size:12px;white-space:nowrap;color:#fff}.toplink b{display:block;font-size:14px;margin-top:3px}.cart{font-weight:bold;white-space:nowrap;background:transparent;color:#fff;font-size:14px}.cart strong{color:var(--yellow);font-size:20px}
+.nav{background:var(--nav2);color:#fff;display:flex;gap:22px;padding:10px 3.2%;font-size:13px;overflow:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;cursor:pointer}.nav a:hover{text-decoration:underline}
+main{max-width:1440px;margin:auto;padding:0 22px 50px}.hero{margin-top:16px;min-height:255px;border-radius:8px;background:linear-gradient(105deg,#1b3148,#176b78 58%,#f5b04b);color:white;padding:38px 5%;display:flex;align-items:center;justify-content:space-between;overflow:hidden}.hero h1{font-size:clamp(28px,4vw,46px);margin:0 0 10px;max-width:550px}.hero p{font-size:16px;margin:0 0 22px;color:#edf5f7}.cta{background:#ffd814;padding:12px 22px;border-radius:22px;font-weight:700;color:#17212b}.hero-art{font-size:110px;filter:drop-shadow(0 12px 12px #10202b66);padding-right:4%}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border-radius:8px;padding:17px 8px;text-align:center;font-weight:700;box-shadow:0 1px 2px #00000012;cursor:pointer}.cat .emoji{font-size:32px;display:block;margin-bottom:8px}.cat:hover{outline:2px solid var(--yellow)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 12px}.toolbar select{padding:9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;border-radius:8px;padding:14px;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px #00000010}.product img{width:100%;height:175px;object-fit:contain;background:#f8f8f8;border-radius:5px}.product h3{font-size:15px;line-height:1.35;margin:12px 0 7px;min-height:40px}.rating{color:#de7922;font-size:13px}.price{font-size:21px;font-weight:700;margin:8px 0}.price small{font-size:12px;font-weight:400}.tag{font-size:11px;color:var(--green);font-weight:700}.add{background:#ffd814;border-radius:20px;padding:9px;margin-top:auto;font-weight:700}.add:hover,.cta:hover{background:#f7ca00}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.info{background:white;padding:20px;border-radius:8px}.info h3{margin:0 0 7px}.info p{color:var(--muted);font-size:13px;line-height:1.5}
+footer{background:var(--nav2);color:#dce3e9;padding:28px 5%;text-align:center;font-size:13px;margin-top:30px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:40;display:none}.overlay.show{display:block}.drawer{position:fixed;right:0;top:0;height:100%;width:min(430px,100%);background:white;z-index:50;padding:22px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.close{background:#eee;border-radius:50%;width:32px;height:32px}.cart-row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-row img{width:72px;height:72px;object-fit:contain}.cart-row h4{margin:0 0 6px;font-size:14px}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{background:#eee;border-radius:4px;padding:3px 9px}.cart-total{font-size:19px;font-weight:bold;display:flex;justify-content:space-between;margin:18px 0}.checkout{background:#ffd814;padding:12px;border-radius:22px;width:100%;font-weight:bold}.empty{text-align:center;padding:50px 10px;color:var(--muted)}
+.modal{position:fixed;z-index:60;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalbox{background:#fff;border-radius:10px;width:min(480px,100%);padding:24px;max-height:90vh;overflow:auto}.modalbox h2{margin-top:0}.field{display:block;margin:12px 0}.field label{font-size:13px;font-weight:bold;display:block;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid #bbb;border-radius:6px}.pay-options{display:flex;gap:10px;flex-wrap:wrap}.pay-options label{background:#f3f4f6;padding:9px;border-radius:6px;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17212b;color:white;padding:12px 18px;border-radius:30px;z-index:80;display:none}
+@media(max-width:900px){.top{gap:12px;padding:10px 2%}.location,.toplink.account{display:none}.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:9px}.logo{font-size:23px}.search{order:3;flex-basis:100%}.toplink.orders{display:none}.nav{gap:17px}.hero{min-height:220px;padding:25px 6%}.hero-art{font-size:68px}.hero p{font-size:13px}.products{grid-template-columns:repeat(2,1fr);gap:9px}.product{padding:9px}.product img{height:130px}.product h3{font-size:13px}.categories{gap:8px}.cat{font-size:12px;padding:12px 4px}.cat .emoji{font-size:26px}.info-grid{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header class="top">
+  <div class="logo">buy<span>verse</span></div>
+  <div class="location">Delivering to <b>India ▾</b></div>
+  <div class="search"><select id="searchCat"><option value="All">All</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Gaming</option><option>Accessories</option></select><input id="searchInput" placeholder="Search Buyverse products..." aria-label="Search products"><button onclick="searchProducts()" aria-label="Search">⌕</button></div>
+  <div class="toplink account">Hello, sign in<b onclick="openModal('signin')">Account & Lists</b></div>
+  <div class="toplink orders">Returns<b>& Orders</b></div>
+  <button class="cart" onclick="openCart()">🛒 Cart <strong id="cartCount">0</strong></button>
+</header>
+<nav class="nav"><a onclick="filterCategory('All')">☰ All</a><a onclick="filterCategory('Electronics')">Electronics</a><a onclick="filterCategory('Fashion')">Fashion</a><a onclick="filterCategory('Home')">Home & Kitchen</a><a onclick="filterCategory('Gaming')">Gaming</a><a onclick="filterCategory('Accessories')">Accessories</a><a onclick="openModal('seller')">Sell on Buyverse</a><a onclick="openModal('help')">Customer Service</a></nav>
+<main>
+<section class="hero"><div><h1>Discover more. Shop smarter.</h1><p>Everything you love, all in one place. Great finds across every category.</p><button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore deals</button></div><div class="hero-art">🛍️</div></section>
+<div class="section-head"><h2>Shop by category</h2><small>Find your next favourite</small></div>
+<section class="categories">
+<div class="cat" onclick="filterCategory('Electronics')"><span class="emoji">📱</span>Electronics</div>
+<div class="cat" onclick="filterCategory('Fashion')"><span class="emoji">👟</span>Fashion</div>
+<div class="cat" onclick="filterCategory('Home')"><span class="emoji">🏠</span>Home & Kitchen</div>
+<div class="cat" onclick="filterCategory('Gaming')"><span class="emoji">🎮</span>Gaming</div>
+<div class="cat" onclick="filterCategory('Accessories')"><span class="emoji">🎧</span>Accessories</div>
+<div class="cat" onclick="filterCategory('All')"><span class="emoji">✨</span>View all</div>
+</section>
+<section id="shop"><div class="section-head"><h2 id="productHeading">Popular on Buyverse</h2><small>Demo catalogue · sample prices</small></div>
+<div class="toolbar"><span id="resultCount">Showing all products</span><select id="sortSelect" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="products" id="products"></div></section>
+<section class="info-grid">
+<div class="info"><h3>🚚 Delivery updates</h3><p>Keep track of orders from checkout to doorstep. Order tracking will be connected in the full version.</p></div>
+<div class="info"><h3>🔒 Secure checkout</h3><p>UPI, cards and Cash on Delivery are planned payment options. Payments are not processed in this demo.</p></div>
+<div class="info"><h3>🏪 Become a seller</h3><p>Grow your business with a seller account, product listings and order management.</p><button class="add" onclick="openModal('seller')">Start selling</button></div>
+</section>
+</main>
+<footer><div class="logo">buy<span>verse</span></div><p>Everything, all in one place.</p><p>© 2026 Buyverse · Demo storefront. Not affiliated with Amazon.</p></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your Cart</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div id="cartBottom"></div></aside>
+<div class="modal" id="modal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Welcome</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:"Nova X Smartphone · 128GB",cat:"Electronics",price:14999,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{id:2,name:"Wireless Noise-Cancelling Headphones",cat:"Accessories",price:2499,rating:"★★★★★",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{id:3,name:"Everyday Running Sneakers",cat:"Fashion",price:1899,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:4,name:"Minimal Desk Lamp",cat:"Home",price:1299,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+{id:5,name:"Pro Wireless Gaming Controller",cat:"Gaming",price:3299,rating:"★★★★★",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500"},
+{id:6,name:"Classic Analog Wrist Watch",cat:"Accessories",price:2199,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:7,name:"Compact Bluetooth Speaker",cat:"Electronics",price:1799,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"},
+{id:8,name:"Cotton Everyday Hoodie",cat:"Fashion",price:999,rating:"★★★★☆",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"}
+];
+let category="All",cart={};
+const rupee=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){
+ let q=document.getElementById("searchInput").value.toLowerCase(), sort=document.getElementById("sortSelect").value;
+ let list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productHeading").textContent=category==="All"?"Popular on Buyverse":category+" on Buyverse";
+ document.getElementById("resultCount").textContent=`Showing ${list.length} product${list.length===1?"":"s"}`;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/500x350?text=Buyverse'"><div class="rating">${p.rating} <span style="color:#777">(${Math.floor(30+Math.random()*500)})</span></div><h3>${p.name}</h3><div class="tag">Limited-time demo offer</div><div class="price">${rupee(p.price)} <small>incl. taxes</small></div><button class="add" onclick="addToCart(${p.id})">Add to Cart</button></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+}
+function searchProducts(){category=document.getElementById("searchCat").value;renderProducts()}
+function filterCategory(c){category=c;document.getElementById("searchCat").value=c==="All"?"All":c;document.getElementById("searchInput").value="";renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchProducts()});
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCartCount();toast("Added to your cart")}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){renderCart();document.getElementById("overlay").classList.add("show");document.getElementById("drawer").classList.add("show")}
+function closeCart(){document.getElementById("overlay").classList.remove("show");document.getElementById("drawer").classList.remove("show")}
+function renderCart(){
+ let items=Object.entries(cart).filter(([id,q])=>q>0),total=0;
+ document.getElementById("cartItems").innerHTML=items.length?items.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `<div class="cart-row"><img src="${p.img}" alt=""><div style="flex:1"><h4>${p.name}</h4><b>${rupee(p.price)}</b><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button><button onclick="removeItem(${id})" style="margin-left:auto">Remove</button></div></div></div>`}).join(""):'<div class="empty">🛒<h3>Your cart is empty</h3><p>Explore products and add something you love.</p></div>';
+ document.getElementById("cartBottom").innerHTML=items.length?`<div class="cart-total"><span>Subtotal</span><span>${rupee(total)}</span></div><button class="checkout" onclick="checkout()">Proceed to checkout</button><p style="font-size:11px;color:#777">Demo only · no payment will be collected.</p>`:"";
+}
+function changeQty(id,n){cart[id]=Math.max(0,(cart[id]||0)+n);if(!cart[id])delete cart[id];updateCartCount();renderCart()}
+function removeItem(id){delete cart[id];updateCartCount();renderCart()}
+function openModal(type){
+ let title="",content="";
+ if(type==="signin"){title="Sign in to Buyverse";content=`<form onsubmit="event.preventDefault();toast('Demo sign-in submitted');closeModal()"><div class="field"><label>Email or mobile number</label><input required placeholder="Enter email or mobile"></div><div class="field"><label>Password</label><input required type="password" placeholder="Password"></div><button class="checkout">Continue</button></form><p style="font-size:12px;color:#777">Demo form only. Authentication is not connected.</p>`}
+ if(type==="seller"){title="Sell on Buyverse";content=`<form onsubmit="event.preventDefault();toast('Seller interest submitted in demo');closeModal()"><div class="field"><label>Business / Store name</label><input required placeholder="Your store name"></div><div class="field"><label>Your name</label><input required placeholder="Full name"></div><div class="field"><label>Mobile number</label><input required type="tel" placeholder="10-digit mobile number"></div><div class="field"><label>Product category</label><select><option>Electronics</option><option>Fashion</option><option>Home</option><option>Gaming</option><option>Other</option></select></div><button class="checkout">Submit interest</button></form><p style="font-size:12px;color:#777">Seller onboarding is a demo; no account is created.</p>`}
+ if(type==="help"){title="Customer Service";content=`<p>How can we help?</p><p><b>Orders:</b> Order tracking will be available after backend integration.</p><p><b>Returns:</b> Return requests are not enabled in this demo.</p><p><b>Payments:</b> UPI, cards and COD are planned for the live store.</p>`}
+ document.getElementById("modalTitle").textContent=title;document.getElementById("modalContent").innerHTML=content;document.getElementById("modal").classList.add("show")
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function checkout(){
+ let total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ document.getElementById("modalTitle").textContent="Checkout";
+ document.getElementById("modalContent").innerHTML=`<form onsubmit="event.preventDefault();toast('Demo order placed — no payment taken');cart={};updateCartCount();closeModal();closeCart()"><div class="field"><label>Full name</label><input required placeholder="Your name"></div><div class="field"><label>Mobile number</label><input required type="tel" placeholder="10-digit mobile"></div><div class="field"><label>Delivery address</label><input required placeholder="House, street, city, PIN code"></div><div class="field"><label>Payment method</label><div class="pay-options"><label><input type="radio" name="pay" checked> UPI</label><label><input type="radio" name="pay"> Card</label><label><input type="radio" name="pay"> Cash on Delivery</label></div></div><div class="cart-total"><span>Order total</span><span>${rupee(total)}</span></div><button class="checkout">Place demo order</button></form><p style="font-size:11px;color:#b45309">This is a prototype. Do not enter real payment details. No real order or payment is created.</p>`;
+ document.getElementById("modal").classList.add("show")
+}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+renderProducts();
+</script></body></html>
